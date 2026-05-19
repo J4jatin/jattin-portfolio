@@ -3,308 +3,620 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How Tiny Light Bulbs Are Teaching Scientists to Speak the Language of Neurons — Jattin Shah</title>
+<title>How Tiny Light Bulbs Are Teaching Scientists to Speak the Language of Neurons</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --blue: #1a56db;
-    --dark: #0f172a;
-    --mid: #334155;
-    --light: #64748b;
-    --border: #e2e8f0;
-    --bg: #f8fafc;
-    --white: #ffffff;
-  }
-  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--dark); line-height: 1.6; }
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap');
 
-  /* NAV */
-  nav {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 16px 40px;
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #faf8f4;
+    --warm-white: #fff9f2;
+    --ink: #1a1209;
+    --ink-mid: #3d2f1e;
+    --ink-light: #8a7560;
+    --border: #e8dfd0;
+    --accent: #c2622a;
+    --accent-light: #fdf0e8;
+    --teal: #1a6b6b;
+    --teal-light: #e6f4f4;
+    --gold: #d4a017;
+    --gold-light: #fdf8e8;
+  }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--ink);
+    color: white;
+    padding: 10px 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: sticky; top: 0; z-index: 100;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
   }
-  .nav-logo { font-weight: 800; font-size: 1rem; color: var(--dark); text-decoration: none; letter-spacing: -0.5px; }
-  .nav-logo span { color: var(--blue); }
-  .nav-links { display: flex; gap: 24px; }
-  .nav-links a { font-size: 0.875rem; color: var(--light); text-decoration: none; font-weight: 500; }
-  .nav-links a:hover { color: var(--blue); }
-  .nav-back { font-size: 0.875rem; color: var(--blue); text-decoration: none; font-weight: 600; }
+  .topbar-logo { font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; }
+  .topbar-logo span { color: #f59e0b; }
+  .topbar-back {
+    color: #f59e0b;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s;
+  }
+  .topbar-back:hover { opacity: 0.8; }
 
-  /* HERO */
-  .hero { max-width: 780px; margin: 0 auto; padding: 64px 24px 40px; }
-  .category-tag {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe;
-    padding: 5px 14px; border-radius: 999px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 24px;
+  /* ── HERO SECTION ── */
+  .hero {
+    background: linear-gradient(160deg, #1a1209 0%, #3d2010 50%, #c2622a 100%);
+    padding: 80px 24px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-category {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f59e0b;
+    margin-bottom: 24px;
+    position: relative;
   }
   .hero h1 {
-    font-family: 'Merriweather', serif;
-    font-size: clamp(1.7rem, 4vw, 2.5rem);
-    font-weight: 700; line-height: 1.25;
-    letter-spacing: -0.5px; color: var(--dark); margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    color: #fff9f2;
+    line-height: 1.2;
+    max-width: 760px;
+    margin: 0 auto 24px;
+    letter-spacing: -0.5px;
+    position: relative;
   }
-  .hero-sub { font-size: 1.05rem; color: var(--mid); line-height: 1.75; margin-bottom: 32px; }
-  .author-row {
-    display: flex; align-items: center; gap: 14px;
-    padding: 20px 0;
-    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  .hero h1 em { color: #f59e0b; font-style: italic; }
+  .hero-sub {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.1rem;
+    color: rgba(255,249,242,0.75);
+    max-width: 580px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+    font-style: italic;
+    position: relative;
+  }
+  .hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: rgba(255,249,242,0.7);
+    position: relative;
+  }
+  .hero-meta strong { color: white; }
+  .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+
+  /* ── COVER IMAGE ── */
+  .cover-wrap {
+    max-width: 820px;
+    margin: -30px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    object-fit: cover;
+    max-height: 440px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  }
+  .img-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-light);
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+    padding: 0 8px;
+  }
+
+  /* ── ARTICLE LAYOUT ── */
+  .article-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+
+  /* Drop cap */
+  .article-wrap > p:first-of-type::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    float: left;
+    line-height: 0.75;
+    margin: 8px 12px 0 0;
+  }
+
+  .article-wrap p {
+    font-size: 1.05rem;
+    line-height: 1.95;
+    color: var(--ink-mid);
+    margin-bottom: 28px;
+  }
+
+  .article-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 56px 0 16px;
+    letter-spacing: -0.3px;
+    border-left: 4px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    margin: 48px -40px;
+    padding: 32px 40px;
+    background: var(--accent-light);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    text-align: center;
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .pull-quote p::before { content: '\201C'; }
+  .pull-quote p::after { content: '\201D'; }
+
+  /* Callout / explainer box */
+  .callout {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin: 40px 0;
+  }
+  .callout-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .callout p {
+    font-size: 0.92rem;
+    color: #1a3d3d;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* Inline images */
+  .img-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 48px 0;
+  }
+  .img-two-col figure { margin: 0; }
+  .img-two-col img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    aspect-ratio: 4/3;
+    display: block;
+  }
+  .img-two-col figcaption {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--ink-light);
+    margin-top: 8px;
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* Signal chain diagram */
+  .diagram {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 40px 32px;
+    margin: 48px 0;
+  }
+  .diagram-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #f59e0b;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .chain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chain-step {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    min-width: 100px;
+  }
+  .chain-step .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+  .chain-step small { color: #94a3b8; font-weight: 400; font-size: 0.7rem; }
+  .chain-arrow { color: #f59e0b; font-size: 1.4rem; }
+
+  /* Key facts */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin: 40px 0;
+  }
+  .fact-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .fact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .fact-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    color: var(--ink-light);
+    line-height: 1.4;
+    margin-top: 6px;
+  }
+
+  /* Video */
+  .video-wrap { margin: 52px 0; }
+  .video-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .video-label::before, .video-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .video-container iframe {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* Single inline image */
+  .img-single { margin: 40px 0; }
+  .img-single img { width: 100%; border-radius: 12px; display: block; object-fit: cover; }
+
+  /* Ornamental divider */
+  .ornament {
+    text-align: center;
+    margin: 52px 0;
+    color: var(--border);
+    font-size: 1.5rem;
+    letter-spacing: 12px;
+  }
+
+  /* ── AUTHOR BOX ── */
+  .author-box {
+    max-width: 720px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+  }
+  .author-inner {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
   }
   .author-avatar {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: linear-gradient(135deg, #1a56db, #0f172a);
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--ink));
     display: flex; align-items: center; justify-content: center;
-    color: white; font-weight: 700; font-size: 16px; flex-shrink: 0;
+    color: white; font-weight: 700; font-size: 20px;
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
   }
-  .author-name { font-weight: 700; font-size: 0.9rem; }
-  .author-meta { font-size: 0.8rem; color: var(--light); }
-  .read-time { margin-left: auto; font-size: 0.8rem; color: var(--light); background: var(--bg); padding: 6px 12px; border-radius: 8px; font-weight: 500; }
+  .author-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .author-role {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .author-bio {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    color: var(--ink-light);
+    line-height: 1.65;
+  }
+  .author-bio a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
-  /* COVER IMAGE */
-  .cover-wrap { max-width: 780px; margin: 0 auto; padding: 32px 24px 0; }
-  .cover-img { width: 100%; border-radius: 16px; display: block; object-fit: cover; max-height: 420px; }
-  .img-caption { font-size: 0.78rem; color: var(--light); text-align: center; margin-top: 10px; font-style: italic; }
+  /* ── BACK BUTTON ── */
+  .back-section { text-align: center; padding: 0 24px 80px; }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: var(--accent); }
 
-  /* ARTICLE */
-  .article { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
-  .article p { font-family: 'Merriweather', serif; font-size: 1rem; line-height: 1.95; color: var(--mid); margin-bottom: 28px; }
-  .article h2 { font-family: 'Inter', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--dark); margin: 52px 0 16px; letter-spacing: -0.3px; }
-  .article h3 { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin: 32px 0 12px; }
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer a { color: #f59e0b; text-decoration: none; }
 
-  /* PULL QUOTE */
-  .pull-quote { border-left: 4px solid var(--blue); background: #eff6ff; border-radius: 0 12px 12px 0; padding: 24px 28px; margin: 40px 0; }
-  .pull-quote p { font-family: 'Merriweather', serif; font-size: 1.1rem; font-style: italic; color: #1e3a8a; line-height: 1.7; margin: 0; }
-
-  /* CALLOUT */
-  .callout { background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin: 40px 0; }
-  .callout-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--blue); margin-bottom: 12px; }
-  .callout p { font-family: 'Inter', sans-serif; font-size: 0.875rem; color: var(--mid); line-height: 1.7; margin: 0; }
-
-  /* INLINE IMAGE */
-  .inline-img-wrap { margin: 40px 0; }
-  .inline-img { width: 100%; border-radius: 14px; display: block; object-fit: cover; }
-  .inline-img-side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px 0; }
-  .inline-img-side img { width: 100%; border-radius: 12px; object-fit: cover; aspect-ratio: 4/3; }
-
-  /* VIDEO EMBED */
-  .video-wrap { margin: 48px 0; }
-  .video-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--blue); margin-bottom: 12px; }
-  .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
-  .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-
-  /* DIAGRAM */
-  .diagram { background: linear-gradient(135deg, #0f172a, #1e3a5f); border-radius: 16px; padding: 36px; margin: 40px 0; color: white; text-align: center; }
-  .diagram-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #60a5fa; margin-bottom: 28px; }
-  .chain { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
-  .chain-step { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 12px 14px; font-size: 0.78rem; font-weight: 600; text-align: center; min-width: 100px; }
-  .chain-step .icon { font-size: 1.4rem; display: block; margin-bottom: 6px; }
-  .chain-arrow { color: #60a5fa; font-size: 1.2rem; font-weight: 700; }
-
-  /* KEY FACTS */
-  .key-fact { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 40px 0; }
-  .fact-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
-  .fact-num { font-size: 1.8rem; font-weight: 800; color: var(--blue); display: block; letter-spacing: -1px; }
-  .fact-label { font-size: 0.75rem; color: var(--light); line-height: 1.4; margin-top: 4px; }
-
-  /* ABOUT AUTHOR */
-  .about-author { max-width: 780px; margin: 0 auto 60px; padding: 0 24px; }
-  .about-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: flex; gap: 20px; align-items: flex-start; }
-  .about-avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #1a56db, #0f172a); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 20px; flex-shrink: 0; }
-  .about-name { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
-  .about-text { font-size: 0.875rem; color: var(--light); line-height: 1.7; }
-  .about-text a { color: var(--blue); text-decoration: none; }
-
-  /* BACK BUTTON */
-  .back-section { text-align: center; padding: 0 24px 60px; }
-  .back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--blue); color: white; padding: 14px 28px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
-  .back-btn:hover { opacity: 0.9; }
-
-  footer { text-align: center; padding: 20px; font-size: 12px; color: var(--light); border-top: 1px solid var(--border); }
-
-  @media (max-width: 600px) {
-    nav { padding: 14px 20px; }
-    .nav-links { display: none; }
+  @media (max-width: 640px) {
+    .pull-quote { margin: 40px 0; }
+    .img-two-col { grid-template-columns: 1fr; }
     .chain { flex-direction: column; }
     .chain-arrow { transform: rotate(90deg); }
-    .about-box { flex-direction: column; }
-    .inline-img-side { grid-template-columns: 1fr; }
+    .author-inner { flex-direction: column; }
+    .topbar { padding: 10px 20px; }
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <a class="nav-logo" href="jattin_portfolio.html">Jattin <span>Shah</span></a>
-  <div class="nav-links">
-    <a href="jattin_portfolio.html">Portfolio</a>
-    <a href="#">Blog</a>
-    <a href="mailto:jattinshahgli@gmail.com">Contact</a>
-  </div>
-  <a class="nav-back" href="jattin_portfolio.html">← Portfolio</a>
-</nav>
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">Jattin <span>Shah</span> · Science Writing</div>
+  <a class="topbar-back" href="jattin_portfolio.html">← Back to Portfolio</a>
+</div>
 
+<!-- HERO -->
 <div class="hero">
-  <div class="category-tag">🧠 Science Communication · Neuroscience · Organic Electronics</div>
-  <h1>How Tiny Light Bulbs Are Teaching Scientists to Speak the Language of Neurons</h1>
-  <p class="hero-sub">Inside the remarkable research happening at TU Dresden — where organic electronics are giving scientists something they never had before: a remote control for the living brain.</p>
-  <div class="author-row">
-    <div class="author-avatar">JS</div>
-    <div>
-      <div class="author-name">Jattin Shah</div>
-      <div class="author-meta">MSc Computational Modeling & Simulation · TU Dresden · May 2026</div>
-    </div>
-    <div class="read-time">⏱ 6 min read</div>
+  <div class="hero-category">🧠 Neuroscience · Organic Electronics · TU Dresden</div>
+  <h1>How Tiny Light Bulbs Are Teaching Scientists to Speak the <em>Language of Neurons</em></h1>
+  <p class="hero-sub">Inside the remarkable research at TU Dresden — where flexible organic LEDs are giving scientists something they never had before: a remote control for the living brain.</p>
+  <div class="hero-meta">
+    <span>By <strong>Jattin Shah</strong></span>
+    <div class="meta-dot"></div>
+    <span>May 2026</span>
+    <div class="meta-dot"></div>
+    <span>⏱ 6 min read</span>
+    <div class="meta-dot"></div>
+    <span>MSc CMS · TU Dresden</span>
   </div>
 </div>
 
-<!-- COVER IMAGE: real lab photo — larva on OLED array -->
+<!-- COVER IMAGE -->
 <div class="cover-wrap">
   <img class="cover-img"
     src="https://static.wixstatic.com/media/bc0c45_ecbb08ec95464182974882572f6f3acc~mv2.jpg/v1/fill/w_460,h_270,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Fig_flex-OLED_Larva-on-OLED.jpg"
-    alt="A Drosophila larva placed on a flexible OLED array — Murawski Lab, TU Dresden"
+    alt="A Drosophila larva resting on a flexible OLED array — Murawski Lab, TU Dresden"
     onerror="this.style.display='none'">
-  <p class="img-caption">A Drosophila melanogaster larva resting on a flexible OLED array. Each pixel can be switched individually to stimulate a different body segment. Image: Murawski Lab, TU Dresden / Nature Communications 2020.</p>
+  <p class="img-caption">A Drosophila melanogaster larva resting on a flexible OLED array. Each pixel can be switched individually to stimulate a different body segment. Image: Murawski Lab / Nature Communications 2020.</p>
 </div>
 
-<article class="article">
+<!-- ARTICLE -->
+<div class="article-wrap">
 
-  <p>Imagine you could turn on a single neuron in a living animal's nervous system — not a region, not a cluster, but one specific neuron — as precisely as flicking a light switch. For most of the history of neuroscience, this was impossible. Scientists could observe neurons firing. They could stimulate broad regions with electrodes. But precise, targeted, reversible control of individual neural circuits? That was a dream.</p>
+  <p>Imagine you could turn on a single neuron in a living animal's nervous system — not a region, not a cluster, but one precise neuron — as deliberately as flicking a light switch. For most of the history of neuroscience, this was impossible. Scientists could observe neurons. They could stimulate regions with blunt electrodes. But precise, targeted, reversible control of individual neural circuits? That remained a dream.</p>
 
   <p>At the Biomedical Sensor Technology lab of Prof. Dr. Caroline Murawski at TU Dresden, that dream is becoming an engineering reality. And the tool making it possible is something you might already know from your phone screen: an OLED — an organic light-emitting diode.</p>
 
   <h2>The Problem With Understanding the Brain</h2>
 
-  <p>The nervous system is not a simple on/off machine. It is a network of billions of neurons, each one sending signals to hundreds of others in precise timing patterns that produce movement, sensation, memory, and thought. When something goes wrong in this network — as in Parkinson's disease, epilepsy, or spinal cord injury — doctors often cannot pinpoint exactly which neurons are misfiring or failing to fire.</p>
+  <p>The nervous system is not a simple on/off machine. It is a network of billions of neurons, each one sending signals to hundreds of others in precise timing patterns that produce movement, sensation, memory, and thought. When something goes wrong — as in Parkinson's disease, epilepsy, or spinal cord injury — doctors often cannot pinpoint exactly which neurons are misfiring or failing to fire.</p>
 
-  <p>Part of the problem is that we have never had a good way to test the system deliberately. We can record what neurons do naturally. But to truly understand a circuit, you need to be able to poke it — to activate one specific component and watch what happens to the rest.</p>
+  <p>Part of the problem is that we have never had a good way to test the system deliberately. We can record what neurons do naturally. But to truly understand a circuit, you need to be able to probe it: activate one specific component and watch what the rest of the system does in response.</p>
 
   <div class="pull-quote">
-    <p>"To truly understand a neural circuit, you need to be able to poke it — to fire one specific neuron and watch what happens. That requires a tool with extraordinary precision."</p>
+    <p>To truly understand a neural circuit, you need to activate one specific component and watch what the rest of the system does. That requires a tool with extraordinary precision.</p>
   </div>
 
-  <h2>Enter Optogenetics — and the Need for Better Light</h2>
+  <h2>Enter Optogenetics</h2>
 
-  <p>About two decades ago, biologists made a remarkable discovery. Certain single-celled organisms contain proteins that act as light-sensitive ion channels — when light hits them, they open, allowing charged particles to flow through the cell membrane and trigger an electrical signal. Scientists realised they could insert the gene encoding this protein into specific neurons, making those neurons respond to light. Shine the right colour on a neuron, and it fires on command. This technique is called <strong>optogenetics</strong>.</p>
+  <p>About two decades ago, biologists made a remarkable discovery. Certain single-celled organisms contain proteins that act as light-sensitive ion channels — when light hits them, they open, allowing charged particles to flow through the cell membrane and trigger an electrical signal. Scientists realised they could insert the gene encoding this protein into specific neurons, making those neurons respond to light. Shine the right wavelength on a neuron and it fires on command. Switch the light off and it stops.</p>
+
+  <p>This technique is called <strong>optogenetics</strong>, and it transformed modern neuroscience. The problem? The light sources used to trigger it.</p>
 
   <div class="callout">
-    <div class="callout-title">🔬 What is Channelrhodopsin?</div>
-    <p>Channelrhodopsin is a light-sensitive protein originally found in green algae. When inserted into a neuron's DNA and exposed to blue light (~470 nm), it opens a channel in the cell membrane — allowing positive ions to rush in and triggering the neuron to fire. Switch the light off and the signal stops instantly. This molecular switch is the foundation of optogenetics.</p>
+    <div class="callout-label">🔬 Key Concept — Channelrhodopsin</div>
+    <p>Channelrhodopsin is a light-sensitive protein originally found in green algae. When inserted into a neuron's DNA and exposed to blue light (~470 nm), it opens a channel in the cell membrane — allowing positive ions to rush in and triggering the neuron to fire. This is the molecular switch that makes optogenetics possible. The Murawski lab engineers OLEDs that emit precisely this wavelength, cleanly and controllably.</p>
   </div>
 
-  <p>The problem? The light sources used to trigger optogenetics are usually bulky, expensive, and emit messy broad spectra of wavelengths that interfere with measurement equipment. You cannot simultaneously stimulate a neuron with light and image it using fluorescence microscopy if your light source drowns out the signal you are trying to detect. The field needed something smaller, cleaner, and more controllable.</p>
+  <p>Most conventional light sources for optogenetics are bulky, expensive, and emit messy broad spectra of wavelengths that interfere with measurement equipment. You cannot simultaneously stimulate a neuron with light and image it using fluorescence microscopy if your light source drowns out the very signal you are trying to detect. The field needed something smaller, cleaner, and far more precise.</p>
 
   <h2>Why OLEDs Are the Perfect Answer</h2>
 
-  <p>Organic light-emitting diodes are thin-film devices — layers of carbon-based semiconducting materials just nanometres thick — that emit light when current passes through them. You already know OLEDs from high-end phone and TV screens. But their properties make them extraordinary for neuroscience too.</p>
+  <p>Organic light-emitting diodes are thin-film devices — layers of carbon-based semiconducting materials just nanometres thick — that emit light when electrical current passes through them. You already know OLEDs from high-end phone and television screens. But their properties make them extraordinary for neuroscience too: they can be made extraordinarily small, they are mechanically flexible, and they emit a remarkably narrow, clean band of wavelengths.</p>
 
-  <div class="key-fact">
-    <div class="fact-card"><span class="fact-num">~10μm</span><div class="fact-label">Pixel size achievable — smaller than most neurons</div></div>
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-num">~10μm</span><div class="fact-label">Pixel size — smaller than many neurons</div></div>
     <div class="fact-card"><span class="fact-num">&lt;20nm</span><div class="fact-label">Emission bandwidth — extremely narrow and clean</div></div>
     <div class="fact-card"><span class="fact-num">flexible</span><div class="fact-label">Bends to conform to living tissue</div></div>
-    <div class="fact-card"><span class="fact-num">2020</span><div class="fact-label">First published in Nature Communications by Murawski Lab</div></div>
+    <div class="fact-card"><span class="fact-num">2020</span><div class="fact-label">First Nature Communications paper by Murawski Lab</div></div>
   </div>
 
   <!-- Real lab images side by side -->
-  <div class="inline-img-side">
-    <div>
+  <div class="img-two-col">
+    <figure>
       <img src="https://static.wixstatic.com/media/bc0c45_ee14a42177d74d21a4469854a7f5b184~mv2.jpg/v1/fill/w_460,h_418,al_c,lg_1,q_80,enc_avif,quality_auto/TOC-figure.jpg"
-        alt="Multiplexed optogenetics — dual colour OLED stripes controlling Drosophila larva segments"
+        alt="Striped dual-colour OLED array for multiplexed optogenetics"
         onerror="this.style.display='none'">
-      <p class="img-caption">Striped dual-colour OLED array for multiplexed optogenetics. Image: Murawski Lab / Advanced Optical Materials 2023.</p>
-    </div>
-    <div>
+      <figcaption>Dual-colour striped OLED array — simultaneously activating and inhibiting neurons. Image: Murawski Lab / Advanced Optical Materials 2023.</figcaption>
+    </figure>
+    <figure>
       <img src="https://static.wixstatic.com/media/bc0c45_ae957c4b55a14c44bfebbfaad0c94bd0~mv2.jpg/v1/fill/w_460,h_445,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/20250619AW023M_JPG.jpg"
-        alt="Prof. Caroline Murawski delivering her inaugural lecture at TU Dresden, June 2025"
+        alt="Prof. Caroline Murawski at her inaugural lecture, TU Dresden"
         onerror="this.style.display='none'">
-      <p class="img-caption">Prof. Dr. Caroline Murawski at her inaugural lecture, TU Dresden, June 2025. Image: Murawski Lab.</p>
-    </div>
+      <figcaption>Prof. Dr. Caroline Murawski at her inaugural lecture, TU Dresden, June 2025. Image: Murawski Lab.</figcaption>
+    </figure>
   </div>
 
-  <p>The Murawski lab has engineered OLEDs that emit an extraordinarily narrow band of wavelengths — clean enough to use alongside fluorescence microscopy without interfering with the imaging signal. They have fabricated devices small enough to address individual body segments of a fruit fly larva independently and precisely.</p>
+  <h2>The Fruit Fly Experiment</h2>
 
-  <h2>The Fruit Fly Experiment — A Remote Control for Movement</h2>
+  <p>The key experiments in the Murawski lab use <em>Drosophila melanogaster</em> — the common fruit fly. Its larva has eight distinct body segments, each controlled by its own set of motor neurons. These larvae are genetically modified so that the motor neurons contain channelrhodopsin. Now those neurons respond to blue light.</p>
 
-  <p>The key experiments in the Murawski lab use <em>Drosophila melanogaster</em> — the common fruit fly. Its larva has eight distinct body segments, each controlled by its own set of motor neurons. These larvae are genetically modified so that the motor neurons contain channelrhodopsin. The neurons now respond to blue light.</p>
+  <p>The researchers fabricated a tiny array of OLEDs — each one smaller than a fraction of a millimetre — and placed it beneath the larva. Each OLED aligned with a different body segment. By switching individual OLEDs on and off, they could control which segments contracted and which stayed still. For the first time, scientists could write a precise pattern of neural activity into a living nervous system — segment by segment, millisecond by millisecond.</p>
 
-  <p>The researchers fabricated a tiny array of OLEDs and placed it beneath the larva. Each OLED aligned with a different body segment. By switching individual OLEDs on and off, they could control which segments contracted — independently, precisely, in any order they chose. For the first time, scientists could write a precise pattern of neural activity into a living nervous system.</p>
-
+  <!-- Signal chain -->
   <div class="diagram">
-    <div class="diagram-title">The Signal Chain — How OLED Optogenetics Works</div>
+    <div class="diagram-label">The Complete Signal Chain</div>
     <div class="chain">
-      <div class="chain-step"><span class="icon">💡</span>OLED on<br><small style="color:#94a3b8">Precise wavelength</small></div>
+      <div class="chain-step"><span class="icon">💡</span>OLED on<br><small>Precise wavelength</small></div>
       <div class="chain-arrow">→</div>
-      <div class="chain-step"><span class="icon">🧬</span>Channelrhodopsin opens<br><small style="color:#94a3b8">Modified neuron</small></div>
+      <div class="chain-step"><span class="icon">🧬</span>Channelrhodopsin opens<br><small>Modified neuron</small></div>
       <div class="chain-arrow">→</div>
-      <div class="chain-step"><span class="icon">⚡</span>Neuron fires<br><small style="color:#94a3b8">Electrical signal</small></div>
+      <div class="chain-step"><span class="icon">⚡</span>Neuron fires<br><small>Electrical signal</small></div>
       <div class="chain-arrow">→</div>
-      <div class="chain-step"><span class="icon">💪</span>Muscle contracts<br><small style="color:#94a3b8">That segment only</small></div>
+      <div class="chain-step"><span class="icon">💪</span>Muscle contracts<br><small>That segment only</small></div>
       <div class="chain-arrow">→</div>
-      <div class="chain-step"><span class="icon">🔬</span>Scientists observe<br><small style="color:#94a3b8">Full control</small></div>
+      <div class="chain-step"><span class="icon">🔬</span>Scientists observe<br><small>Full control</small></div>
     </div>
   </div>
 
-  <p>This transforms optogenetics from a blunt on/off switch into a programmable instrument for neural circuits. Scientists can now ask: what pattern of neural firing produces normal crawling? What happens if we delay one segment's signal by 50 milliseconds? Can we make the larva move backwards by reversing the firing sequence? Each question yields a fundamental insight into how nervous systems encode and produce behaviour.</p>
+  <p>This transforms optogenetics from a blunt on/off switch into a programmable instrument for neural circuits. Scientists can now ask: what pattern of firing produces normal crawling? What happens if we delay one segment's signal by 50 milliseconds? Can we make the larva move backwards by reversing the firing sequence? Each question yields a fundamental insight into how nervous systems encode behaviour.</p>
 
-  <h2>Watch: Prof. Murawski's Inaugural Lecture</h2>
-  <p>In June 2025, Prof. Dr. Caroline Murawski delivered a university-wide inaugural lecture at TU Dresden titled <em>"Organic Semiconductors for a Brighter Future of Brain Research"</em>. It is an excellent overview of the lab's vision — accessible to any background.</p>
+  <div class="ornament">· · ·</div>
 
-  <!-- REAL YOUTUBE VIDEO EMBED -->
+  <h2>Watch — Prof. Murawski's Inaugural Lecture</h2>
+
+  <p>In June 2025, Prof. Dr. Caroline Murawski delivered a university-wide inaugural lecture at TU Dresden titled <em>"Organic Semiconductors for a Brighter Future of Brain Research"</em> — a beautiful overview of the lab's vision, accessible to any background.</p>
+
   <div class="video-wrap">
-    <div class="video-label">🎥 Watch the full lecture — TU Dresden, June 2025</div>
+    <div class="video-label">Watch the full lecture · TU Dresden · June 2025</div>
     <div class="video-container">
-      <iframe
-        src="https://www.youtube.com/embed/vAz8gvdJZ9g"
-        title="Prof. Caroline Murawski — Organic Semiconductors for a Brighter Future of Brain Research"
+      <iframe src="https://www.youtube.com/embed/vAz8gvdJZ9g"
+        title="Prof. Caroline Murawski Inaugural Lecture — TU Dresden"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+        allowfullscreen></iframe>
     </div>
-    <p class="img-caption" style="margin-top:12px;">Prof. Dr. Caroline Murawski, inaugural lecture, TU Dresden, 19 June 2025. Source: TU Dresden / YouTube.</p>
+    <p class="img-caption" style="margin-top:12px;">Source: TU Dresden / YouTube · June 2025</p>
   </div>
 
-  <h2>The Bigger Picture — From Fruit Flies to Human Medicine</h2>
+  <h2>From Fruit Flies to Human Medicine</h2>
 
-  <p>The fruit fly larva is a model organism — a simplified system used to discover principles that apply broadly. The same logic that governs how eight larval segments coordinate their movement governs, at a deeper level, how the human spinal cord coordinates walking. The same breakdown in that logic that researchers deliberately cause by mis-timing their OLEDs is what happens spontaneously in neurological diseases like Parkinson's disease, spinal cord injury, and epilepsy.</p>
+  <p>The fruit fly larva is a model organism — a simplified system used to discover principles that apply broadly. The same logic that governs how eight larval segments coordinate their movement governs, at a deeper level, how the human spinal cord coordinates walking. The same breakdown in that logic that researchers deliberately cause by mis-timing their OLEDs is what happens spontaneously in neurological diseases.</p>
 
-  <!-- Extra real research image -->
-  <div class="inline-img-wrap">
-    <img class="inline-img"
-      src="https://static.wixstatic.com/media/bc0c45_2b4b5f33bce24da4ae1b799a983acb9d~mv2.png/v1/fill/w_460,h_238,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Introducing%20Caroline%20Murawski.png"
-      alt="Introducing Caroline Murawski — research introduction video thumbnail"
+  <div class="img-single">
+    <img src="https://static.wixstatic.com/media/bc0c45_2b4b5f33bce24da4ae1b799a983acb9d~mv2.png/v1/fill/w_460,h_238,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Introducing%20Caroline%20Murawski.png"
+      alt="Introducing Caroline Murawski — research introduction"
       onerror="this.style.display='none'">
-    <p class="img-caption">Research introduction — Murawski Lab, TU Dresden. Image: Murawski Lab.</p>
+    <p class="img-caption" style="margin-top:10px;">Research introduction — Murawski Lab, TU Dresden. Image: Murawski Lab.</p>
   </div>
 
   <p>Understanding these principles precisely is the foundation on which future therapies will be built: neuroprosthetic devices that restore movement to paralysed patients, targeted treatments for epilepsy that silence only the misfiring neurons, and diagnostic tools that detect neurological disease earlier than any existing method.</p>
 
   <div class="pull-quote">
-    <p>"The Murawski lab is not just doing basic science. They are building the instruments that will make tomorrow's medicine possible — one organic semiconductor at a time."</p>
+    <p>The Murawski lab is not just doing basic science. They are building the instruments that will make tomorrow's medicine possible — one organic semiconductor at a time.</p>
   </div>
 
   <h2>Why This Research Caught My Attention</h2>
 
-  <p>As a student of Computational Modeling and Simulation at TU Dresden, I spend my days thinking about how to represent complex systems mathematically and build tools that make those systems measurable. The Murawski lab's work sits at exactly that intersection — they are building physical instruments to measure and control one of the most complex systems we know: the living nervous system.</p>
+  <p>As a student of Computational Modeling and Simulation at TU Dresden, I spend my days thinking about how to represent complex systems and build tools that make those systems measurable and controllable. The Murawski lab's work sits at exactly that intersection — they are building physical instruments to measure and control one of the most complex systems we know: the living nervous system.</p>
 
-  <p>Reading their publications — on multiplexed optogenetics with dual-colour OLED stripes, narrowband OLEDs for fluorescence microscopy, and organic photodiodes benchmarked at the noise floor — I was struck not just by the science, but by the rigour of the engineering thinking. Every device choice is motivated by a specific experimental need. That combination of precision and purpose is the kind of environment where I want to contribute.</p>
+  <p>Reading their publications — on multiplexed optogenetics, narrowband OLEDs for fluorescence microscopy, and organic photodiodes benchmarked at the noise floor — I was struck not just by the science, but by the rigour of the engineering thinking behind every device choice. That combination of precision and purpose is rare. And it is the kind of environment where I want to contribute, learn, and grow.</p>
 
-  <p>I wrote this post because this research deserves a wider audience. The people doing this work are not in the headlines. But the tools they are building today will shape what medicine looks like in twenty years. That story is worth telling — clearly, accessibly, and consistently.</p>
+  <p>I wrote this article because this research deserves a wider audience. The people doing this work are not in the headlines. But the tools they are building today will shape what medicine looks like in twenty years. That story is worth telling — clearly, accessibly, and often.</p>
 
-</article>
+</div>
 
-<div class="about-author">
-  <div class="about-box">
-    <div class="about-avatar">JS</div>
+<!-- AUTHOR -->
+<div class="author-box">
+  <div class="author-inner">
+    <div class="author-avatar">JS</div>
     <div>
-      <div class="about-name">Jattin Shah</div>
-      <p class="about-text">
-        MSc student in Computational Modeling and Simulation at TU Dresden. Background in software development, web systems, and IT infrastructure management. Passionate about making complex research accessible to wider audiences.<br><br>
-        ✉️ <a href="mailto:jattinshahgli@gmail.com">jattinshahgli@gmail.com</a>
-      </p>
+      <div class="author-name">Jattin Shah</div>
+      <div class="author-role">Science Writer · Web & Digital Skills · MSc CMS, TU Dresden</div>
+      <p class="author-bio">Background in software development, web systems, and IT infrastructure management. Passionate about making complex research accessible to wider audiences — through clear writing, engaging digital content, and consistent communication.<br><br>
+      ✉️ <a href="mailto:jattinshahgli@gmail.com">jattinshahgli@gmail.com</a></p>
     </div>
   </div>
 </div>
@@ -314,8 +626,9 @@
 </div>
 
 <footer>
-  Written by Jattin Shah · Based on published research from the Murawski Lab, TU Dresden ·
-  Images credited to Murawski Lab / Nature Communications / Advanced Optical Materials · May 2026
+  Written by Jattin Shah · May 2026<br>
+  Based on published research from the Murawski Lab, TU Dresden<br>
+  Images credited to <a href="https://www.murawskilab.com">Murawski Lab</a> / Nature Communications / Advanced Optical Materials
 </footer>
 
 </body>
